@@ -1,15 +1,16 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071426">
+<meta name="description" content="Professional portfolio of Omoregbe Oghodo, Software Developer, IT Support Specialist and Human Anatomy graduate.">
+<meta property="og:title" content="Omoregbe Oghodo | Professional Portfolio">
+<meta property="og:description" content="Software Developer, IT Support Specialist and Human Anatomy graduate.">
+<meta property="og:type" content="website">
 
 <title>Omoregbe Oghodo | Software Developer & Anatomy Graduate</title>
-
-<meta name="description" content="Professional portfolio of Omoregbe Oghodo, Software Developer, IT Support Specialist and Human Anatomy graduate.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +20,6 @@
 :root {
   --bg: #071426;
   --surface: #0c2039;
-  --surface2: #102943;
   --blue: #168cff;
   --cyan: #48d8f5;
   --white: #f4f8ff;
@@ -57,7 +57,7 @@ a {
 }
 
 .section {
-  padding: 105px 0;
+  padding: 100px 0;
   scroll-margin-top: 80px;
 }
 
@@ -91,7 +91,7 @@ header {
   top: 0;
   width: 100%;
   z-index: 100;
-  background: rgba(7,20,38,.92);
+  background: rgba(7,20,38,.94);
   backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
 }
@@ -162,7 +162,7 @@ header {
   display: grid;
   grid-template-columns: 1.2fr .8fr;
   align-items: center;
-  gap: 75px;
+  gap: 55px;
 }
 
 .availability {
@@ -242,45 +242,39 @@ header {
   display: flex;
   justify-content: center;
   align-items: center;
+  width: 100%;
 }
 
 .image-frame {
-  width: 340px;
-  height: 410px;
-  border-radius: 25px;
+  width: min(100%, 520px);
+  aspect-ratio: 3 / 1;
+  height: auto;
+  border-radius: 18px;
   border: 1px solid #347ba3;
   background: linear-gradient(145deg,#10345b,#08172b);
-  padding: 12px;
+  padding: 7px;
   position: relative;
   box-shadow: 0 25px 70px #0006;
-}
-
-.image-frame::before {
-  content: "";
-  position: absolute;
-  inset: -15px 15px 15px -15px;
-  border: 1px solid var(--cyan);
-  border-radius: 25px;
-  opacity: .4;
-  z-index: -1;
+  overflow: hidden;
 }
 
 .image-frame img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  aspect-ratio: 3 / 1;
+  object-fit: contain;
   object-position: center;
-  border-radius: 17px;
+  border-radius: 12px;
   display: block;
 }
 
 .image-caption {
   position: absolute;
-  bottom: 30px;
-  left: -35px;
+  bottom: -22px;
+  left: 10px;
   background: #0c2039;
   border: 1px solid #347ba3;
-  padding: 13px 19px;
+  padding: 10px 15px;
   border-radius: 10px;
   font-size: 12px;
   box-shadow: 0 10px 30px #0005;
@@ -339,7 +333,8 @@ header {
 
 /* SKILLS */
 
-.skills-section {
+.skills-section,
+.projects-section {
   background: #091a2d;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
@@ -427,11 +422,6 @@ header {
 }
 
 /* PROJECTS */
-
-.projects-section {
-  background: #091a2d;
-  border-top: 1px solid var(--border);
-}
 
 .projects-grid {
   display: grid;
@@ -543,7 +533,7 @@ footer {
   transform: translateY(0);
 }
 
-/* MOBILE */
+/* RESPONSIVE DESIGN */
 
 @media(max-width:850px) {
   .hero-grid {
@@ -560,12 +550,8 @@ footer {
   }
 
   .image-frame {
-    width: 260px;
-    height: 310px;
-  }
-
-  .image-caption {
-    left: -10px;
+    width: 100%;
+    max-width: 520px;
   }
 
   .about-grid {
@@ -624,8 +610,8 @@ footer {
   }
 
   .image-frame {
-    width: 230px;
-    height: 275px;
+    width: 100%;
+    max-width: 520px;
   }
 
   .section {
@@ -661,9 +647,17 @@ footer {
 }
 
 @media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
 </style>
@@ -675,7 +669,13 @@ footer {
   <div class="container nav">
     <a href="#home" class="logo">OMOREGBE <span>OGHODO.</span></a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="navLinks"
+    >☰</button>
 
     <nav class="nav-links" id="navLinks">
       <a href="#home">Home</a>
@@ -690,370 +690,391 @@ footer {
 
 <main>
 
-<!-- HERO SECTION -->
+  <!-- HOME / HERO SECTION -->
 
-<section class="hero" id="home">
-  <div class="container hero-grid">
+  <section class="hero" id="home">
+    <div class="container hero-grid">
 
-    <div class="hero-content reveal">
+      <div class="hero-content reveal">
+        <div class="availability">Open to professional connections</div>
 
-      <div class="availability">Open to professional connections</div>
+        <p class="section-label">WELCOME TO MY PORTFOLIO</p>
 
-      <p class="section-label">WELCOME TO MY PORTFOLIO</p>
+        <h1>OMOREGBE<br><span class="accent">OGHODO.</span></h1>
 
-      <h1>OMOREGBE<br><span class="accent">OGHODO.</span></h1>
-
-      <p class="hero-role">
-        Software Developer <span class="accent">·</span>
-        Anatomy Graduate <span class="accent">·</span>
-        IT Support Specialist
-      </p>
-
-      <p class="hero-description">
-        I am a multidisciplinary professional with an academic background
-        in Human Anatomy and a growing foundation in Software Development.
-        I combine analytical thinking, technical problem-solving and
-        continuous learning to build practical solutions through technology.
-      </p>
-
-      <div class="hero-buttons">
-        <a class="btn btn-primary" href="#projects">Explore My Work ↗</a>
-        <a class="btn" href="mailto:omoregbeoghodo54@gmail.com">Contact Me ✉</a>
-        <a class="btn" href="https://github.com/Oghodo" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-
-    </div>
-
-    <div class="hero-image reveal">
-      <div class="image-frame">
-        <img src="images/oghodo.png" alt="Professional photograph of Omoregbe Oghodo">
-      </div>
-      <div class="image-caption">Science meets technology.</div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ABOUT SECTION -->
-
-<section class="section" id="about">
-  <div class="container about-grid">
-
-    <div class="reveal">
-      <p class="section-label">01 / ABOUT ME</p>
-
-      <h2 class="section-title">
-        Driven by curiosity.<br>
-        Focused on <span class="accent">innovation.</span>
-      </h2>
-
-      <p class="about-text">
-        I am a B.Sc. Human Anatomy graduate from the University of Benin,
-        a Software Development student at Brigham Young University–Idaho,
-        and an IT Support Specialist with an interest in technology,
-        scientific research and problem-solving.
-        <br><br>
-        My multidisciplinary background allows me to approach challenges
-        from different perspectives, combining scientific knowledge,
-        analytical reasoning and software development principles.
-        <br><br>
-        I am passionate about continuous learning, developing practical
-        applications, exploring emerging technologies and creating
-        solutions that deliver meaningful impact.
-      </p>
-    </div>
-
-    <div class="about-cards reveal">
-
-      <div class="info-card">
-        <div class="icon">💻</div>
-        <h3>Software Development</h3>
-        <p>Programming, web applications, backend systems and software engineering.</p>
-      </div>
-
-      <div class="info-card">
-        <div class="icon">🧬</div>
-        <h3>Anatomical Sciences</h3>
-        <p>Academic foundation in human anatomy, histology and embryology.</p>
-      </div>
-
-      <div class="info-card">
-        <div class="icon">⚙️</div>
-        <h3>IT Support</h3>
-        <p>Technical troubleshooting, computer support and problem-solving.</p>
-      </div>
-
-      <div class="info-card">
-        <div class="icon">🔬</div>
-        <h3>Research & Innovation</h3>
-        <p>Scientific curiosity, analytical thinking and continuous development.</p>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- SKILLS SECTION -->
-
-<section class="section skills-section" id="skills">
-  <div class="container">
-
-    <div class="reveal">
-      <p class="section-label">02 / TECHNICAL EXPERTISE</p>
-
-      <h2 class="section-title">
-        Skills & <span class="accent">Technologies.</span>
-      </h2>
-
-      <p class="section-description">
-        Technical knowledge and development tools acquired through
-        academic studies, practical learning and software projects.
-      </p>
-    </div>
-
-    <div class="skills-grid">
-
-      <div class="skill-card reveal">
-        <h3>Programming & Web</h3>
-        <div class="skill-tags">
-          <span>JavaScript</span>
-          <span>Python</span>
-          <span>HTML5</span>
-          <span>CSS3</span>
-          <span>Responsive Design</span>
-          <span>DOM Manipulation</span>
-        </div>
-      </div>
-
-      <div class="skill-card reveal">
-        <h3>Backend Development</h3>
-        <div class="skill-tags">
-          <span>Node.js</span>
-          <span>Express.js</span>
-          <span>REST APIs</span>
-          <span>Routing</span>
-          <span>Middleware</span>
-          <span>MVC Architecture</span>
-          <span>EJS</span>
-        </div>
-      </div>
-
-      <div class="skill-card reveal">
-        <h3>Database Management</h3>
-        <div class="skill-tags">
-          <span>PostgreSQL</span>
-          <span>SQL</span>
-          <span>pgAdmin</span>
-          <span>CRUD Operations</span>
-          <span>Database Design</span>
-          <span>Relational Databases</span>
-        </div>
-      </div>
-
-      <div class="skill-card reveal">
-        <h3>Security & Application Logic</h3>
-        <div class="skill-tags">
-          <span>Authentication</span>
-          <span>Authorization</span>
-          <span>bcrypt</span>
-          <span>Session Management</span>
-          <span>Input Validation</span>
-          <span>Error Handling</span>
-          <span>Web Security</span>
-        </div>
-      </div>
-
-      <div class="skill-card reveal">
-        <h3>Development Tools</h3>
-        <div class="skill-tags">
-          <span>Git</span>
-          <span>GitHub</span>
-          <span>VS Code</span>
-          <span>Render</span>
-          <span>CommonJS</span>
-          <span>ES Modules</span>
-        </div>
-      </div>
-
-      <div class="skill-card reveal">
-        <h3>Professional Competencies</h3>
-        <div class="skill-tags">
-          <span>IT Support</span>
-          <span>Technical Troubleshooting</span>
-          <span>Problem Solving</span>
-          <span>Scientific Research</span>
-          <span>Analytical Thinking</span>
-          <span>Technical Documentation</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- EDUCATION SECTION -->
-
-<section class="section" id="education">
-  <div class="container">
-
-    <div class="reveal">
-      <p class="section-label">03 / ACADEMIC BACKGROUND</p>
-
-      <h2 class="section-title">
-        Education & <span class="accent">Learning.</span>
-      </h2>
-
-      <p class="section-description">
-        My academic journey brings together the study of human anatomy
-        and the development of software engineering skills.
-      </p>
-    </div>
-
-    <div class="education-list">
-
-      <div class="education-card reveal">
-        <div class="education-icon">💻</div>
-
-        <div>
-          <h3>Brigham Young University–Idaho</h3>
-          <h4>Software Development</h4>
-
-          <p>
-            Developing knowledge and practical skills in programming,
-            web development, backend development, database management,
-            software engineering and application development.
-            <br><br>
-            Academic learning includes web backend development,
-            JavaScript, Node.js, Express.js, PostgreSQL, REST APIs,
-            database integration and modern development practices.
-          </p>
-        </div>
-      </div>
-
-      <div class="education-card reveal">
-        <div class="education-icon">🧬</div>
-
-        <div>
-          <h3>University of Benin (UNIBEN)</h3>
-          <h4>Bachelor of Science (B.Sc.) in Human Anatomy</h4>
-
-          <p>
-            Acquired an academic foundation in Human Anatomy,
-            Gross Anatomy, Histology, Embryology and related
-            anatomical sciences, developing analytical,
-            scientific research and critical-thinking skills.
-          </p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS SECTION -->
-
-<section class="section projects-section" id="projects">
-  <div class="container">
-
-    <div class="reveal">
-      <p class="section-label">04 / MY WORK</p>
-
-      <h2 class="section-title">
-        Projects & <span class="accent">Development.</span>
-      </h2>
-
-      <p class="section-description">
-        Explore my software development journey, practical projects
-        and technical work through my GitHub profile.
-      </p>
-    </div>
-
-    <div class="projects-grid">
-
-      <div class="project-card reveal">
-        <div class="project-number">PROJECT 01</div>
-
-        <h3>Professional Portfolio Website</h3>
-
-        <p>
-          A personal portfolio developed to present my academic
-          background, technical competencies, professional identity
-          and software development journey.
+        <p class="hero-role">
+          Software Developer <span class="accent">·</span>
+          Anatomy Graduate <span class="accent">·</span>
+          IT Support Specialist
         </p>
 
-        <a class="project-link" href="https://github.com/Oghodo" target="_blank" rel="noopener">
-          Explore on GitHub ↗
-        </a>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-number">PROJECT 02</div>
-
-        <h3>Web Development Projects</h3>
-
-        <p>
-          Explore my programming and web development work,
-          including practical learning projects and implementations
-          using modern web technologies.
+        <p class="hero-description">
+          I am a multidisciplinary professional with an academic background
+          in Human Anatomy and a growing foundation in Software Development.
+          I combine analytical thinking, technical problem-solving and
+          continuous learning to build practical solutions through technology.
         </p>
 
-        <a class="project-link" href="https://github.com/Oghodo" target="_blank" rel="noopener">
-          View GitHub Repositories ↗
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="#projects">Explore My Work ↗</a>
+          <a class="btn" href="mailto:omoregbeoghodo54@gmail.com">Contact Me ✉</a>
+          <a class="btn" href="https://github.com/Oghodo" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="hero-image reveal">
+        <div class="image-frame">
+          <img
+            src="images/oghodo.jfif"
+            alt="Professional portfolio banner of Omoregbe Oghodo"
+            width="1400"
+            height="466"
+            loading="eager"
+          >
+        </div>
+        <div class="image-caption">Science meets technology.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+
+  <section class="section" id="about">
+    <div class="container about-grid">
+
+      <div class="reveal">
+        <p class="section-label">01 / ABOUT ME</p>
+
+        <h2 class="section-title">
+          Driven by curiosity.<br>
+          Focused on <span class="accent">innovation.</span>
+        </h2>
+
+        <p class="about-text">
+          I am a B.Sc. Human Anatomy graduate from the University of Benin,
+          a Software Development student at Brigham Young University–Idaho,
+          and an IT Support Specialist with an interest in technology,
+          scientific research and problem-solving.
+          <br><br>
+          My multidisciplinary background allows me to approach challenges
+          from different perspectives, combining scientific knowledge,
+          analytical reasoning and software development principles.
+          <br><br>
+          I am passionate about continuous learning, developing practical
+          applications, exploring emerging technologies and creating
+          solutions that deliver meaningful impact.
+        </p>
+      </div>
+
+      <div class="about-cards reveal">
+
+        <div class="info-card">
+          <div class="icon">💻</div>
+          <h3>Software Development</h3>
+          <p>Programming, web applications, backend systems and software engineering.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="icon">🧬</div>
+          <h3>Anatomical Sciences</h3>
+          <p>Academic foundation in human anatomy, histology and embryology.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="icon">⚙️</div>
+          <h3>IT Support</h3>
+          <p>Technical troubleshooting, computer support and problem-solving.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="icon">🔬</div>
+          <h3>Research & Innovation</h3>
+          <p>Scientific curiosity, analytical thinking and continuous development.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+
+  <section class="section skills-section" id="skills">
+    <div class="container">
+
+      <div class="reveal">
+        <p class="section-label">02 / TECHNICAL EXPERTISE</p>
+
+        <h2 class="section-title">
+          Skills & <span class="accent">Technologies.</span>
+        </h2>
+
+        <p class="section-description">
+          Technical knowledge and development tools acquired through
+          academic studies, practical learning and software projects.
+        </p>
+      </div>
+
+      <div class="skills-grid">
+
+        <div class="skill-card reveal">
+          <h3>Programming & Web</h3>
+          <div class="skill-tags">
+            <span>JavaScript</span>
+            <span>Python</span>
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>Responsive Design</span>
+            <span>DOM Manipulation</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <h3>Backend Development</h3>
+          <div class="skill-tags">
+            <span>Node.js</span>
+            <span>Express.js</span>
+            <span>REST APIs</span>
+            <span>Routing</span>
+            <span>Middleware</span>
+            <span>MVC Architecture</span>
+            <span>EJS</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <h3>Database Management</h3>
+          <div class="skill-tags">
+            <span>PostgreSQL</span>
+            <span>SQL</span>
+            <span>pgAdmin</span>
+            <span>CRUD Operations</span>
+            <span>Database Design</span>
+            <span>Relational Databases</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <h3>Security & Application Logic</h3>
+          <div class="skill-tags">
+            <span>Authentication</span>
+            <span>Authorization</span>
+            <span>bcrypt</span>
+            <span>Session Management</span>
+            <span>Input Validation</span>
+            <span>Error Handling</span>
+            <span>Web Security</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <h3>Development Tools</h3>
+          <div class="skill-tags">
+            <span>Git</span>
+            <span>GitHub</span>
+            <span>VS Code</span>
+            <span>Render</span>
+            <span>CommonJS</span>
+            <span>ES Modules</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <h3>Professional Competencies</h3>
+          <div class="skill-tags">
+            <span>IT Support</span>
+            <span>Technical Troubleshooting</span>
+            <span>Problem Solving</span>
+            <span>Scientific Research</span>
+            <span>Analytical Thinking</span>
+            <span>Technical Documentation</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION SECTION -->
+
+  <section class="section" id="education">
+    <div class="container">
+
+      <div class="reveal">
+        <p class="section-label">03 / ACADEMIC BACKGROUND</p>
+
+        <h2 class="section-title">
+          Education & <span class="accent">Learning.</span>
+        </h2>
+
+        <p class="section-description">
+          My academic journey brings together the study of human anatomy
+          and the development of software engineering skills.
+        </p>
+      </div>
+
+      <div class="education-list">
+
+        <div class="education-card reveal">
+          <div class="education-icon">💻</div>
+
+          <div>
+            <h3>Brigham Young University–Idaho</h3>
+            <h4>Software Development</h4>
+
+            <p>
+              Developing knowledge and practical skills in programming,
+              web development, backend development, database management,
+              software engineering and application development.
+              <br><br>
+              Academic learning includes web backend development,
+              JavaScript, Node.js, Express.js, PostgreSQL, REST APIs,
+              database integration and modern development practices.
+            </p>
+          </div>
+        </div>
+
+        <div class="education-card reveal">
+          <div class="education-icon">🧬</div>
+
+          <div>
+            <h3>University of Benin (UNIBEN)</h3>
+            <h4>Bachelor of Science (B.Sc.) in Human Anatomy</h4>
+
+            <p>
+              Acquired an academic foundation in Human Anatomy,
+              Gross Anatomy, Histology, Embryology and related
+              anatomical sciences, developing analytical,
+              scientific research and critical-thinking skills.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+
+  <section class="section projects-section" id="projects">
+    <div class="container">
+
+      <div class="reveal">
+        <p class="section-label">04 / MY WORK</p>
+
+        <h2 class="section-title">
+          Projects & <span class="accent">Development.</span>
+        </h2>
+
+        <p class="section-description">
+          Explore my software development journey, practical projects
+          and technical work through my GitHub profile.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+
+        <div class="project-card reveal">
+          <div class="project-number">PROJECT 01</div>
+
+          <h3>Professional Portfolio Website</h3>
+
+          <p>
+            A personal portfolio developed to present my academic
+            background, technical competencies, professional identity
+            and software development journey.
+          </p>
+
+          <a class="project-link"
+             href="https://github.com/Oghodo"
+             target="_blank"
+             rel="noopener">
+            Explore on GitHub ↗
+          </a>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-number">PROJECT 02</div>
+
+          <h3>Web Development Projects</h3>
+
+          <p>
+            Explore my programming and web development work,
+            including practical learning projects and implementations
+            using modern web technologies.
+          </p>
+
+          <a class="project-link"
+             href="https://github.com/Oghodo"
+             target="_blank"
+             rel="noopener">
+            View GitHub Repositories ↗
+          </a>
+        </div>
+
+      </div>
+
+      <div style="margin-top:30px">
+        <a class="btn btn-primary"
+           href="https://github.com/Oghodo"
+           target="_blank"
+           rel="noopener">
+          Visit My GitHub Profile ↗
         </a>
       </div>
 
     </div>
+  </section>
 
-    <div style="margin-top:30px">
-      <a class="btn btn-primary" href="https://github.com/Oghodo" target="_blank" rel="noopener">
-        Visit My GitHub Profile ↗
-      </a>
-    </div>
+  <!-- CONTACT SECTION -->
 
-  </div>
-</section>
+  <section class="section" id="contact">
+    <div class="container">
 
-<!-- CONTACT SECTION -->
+      <div class="contact-box reveal">
 
-<section class="section" id="contact">
-  <div class="container">
+        <p class="section-label">05 / GET IN TOUCH</p>
 
-    <div class="contact-box reveal">
+        <h2 class="section-title">
+          Let's connect and <span class="accent">create.</span>
+        </h2>
 
-      <p class="section-label">05 / GET IN TOUCH</p>
+        <p class="section-description">
+          I welcome professional connections, knowledge sharing,
+          meaningful collaborations and opportunities to contribute
+          to innovative projects.
+        </p>
 
-      <h2 class="section-title">
-        Let's connect and <span class="accent">create.</span>
-      </h2>
+        <div class="contact-buttons">
 
-      <p class="section-description">
-        I welcome professional connections, knowledge sharing,
-        meaningful collaborations and opportunities to contribute
-        to innovative projects.
-      </p>
+          <a class="btn btn-primary"
+             href="mailto:omoregbeoghodo54@gmail.com">
+            ✉ Send Me an Email
+          </a>
 
-      <div class="contact-buttons">
+          <a class="btn"
+             href="https://www.linkedin.com/in/omoregbe-oghodo-174a162a5/"
+             target="_blank"
+             rel="noopener">
+            LinkedIn ↗
+          </a>
 
-        <a class="btn btn-primary" href="mailto:omoregbeoghodo54@gmail.com">
-          ✉ Send Me an Email
-        </a>
+          <a class="btn"
+             href="https://github.com/Oghodo"
+             target="_blank"
+             rel="noopener">
+            GitHub ↗
+          </a>
 
-        <a class="btn" href="https://www.linkedin.com/in/omoregbe-oghodo-174a162a5/" target="_blank" rel="noopener">
-          LinkedIn ↗
-        </a>
-
-        <a class="btn" href="https://github.com/Oghodo" target="_blank" rel="noopener">
-          GitHub ↗
-        </a>
+        </div>
 
       </div>
-
     </div>
-  </div>
-</section>
+  </section>
 
 </main>
+
+<!-- FOOTER -->
 
 <footer>
   <div class="container footer-content">
@@ -1074,32 +1095,48 @@ const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
 
 menuToggle.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('open');
-  menuToggle.setAttribute('aria-expanded', open);
-  menuToggle.textContent = open ? '×' : '☰';
+  const isOpen = navLinks.classList.toggle('open');
+
+  menuToggle.setAttribute('aria-expanded', isOpen);
+  menuToggle.setAttribute(
+    'aria-label',
+    isOpen ? 'Close navigation' : 'Open navigation'
+  );
+
+  menuToggle.textContent = isOpen ? '×' : '☰';
 });
 
 document.querySelectorAll('.nav-links a').forEach(link => {
   link.addEventListener('click', () => {
     navLinks.classList.remove('open');
     menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open navigation');
     menuToggle.textContent = '☰';
   });
 });
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
+const revealElements = document.querySelectorAll('.reveal');
 
-document.querySelectorAll('.reveal').forEach(element => {
-  observer.observe(element);
-});
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealElements.forEach(element => {
+    observer.observe(element);
+  });
+} else {
+  revealElements.forEach(element => {
+    element.classList.add('visible');
+  });
+}
 </script>
 
 </body>
 </html>
+
