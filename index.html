@@ -1,1 +1,58 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>Omoregbe Oghodo — Portfolio</title>
+<style>
+:root{--navy:#071426;--navy2:#0c2039;--blue:#168cff;--cyan:#48d8f5;--white:#f4f8ff;--muted:#aabbd0}
+*{box-sizing:border-box}body{margin:0;background:#050d19;color:var(--white);font-family:Inter,Segoe UI,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.page{min-height:100vh;display:grid;place-items:center;padding:26px;background:radial-gradient(ellipse at 15% 15%,#103768 0,transparent 35%),radial-gradient(ellipse at 90% 90%,#06364a 0,transparent 30%),#050d19}
+.frame{width:min(1160px,100%);border:1px solid #214563;border-radius:28px;overflow:hidden;background:linear-gradient(130deg,#0b1c33,#071426 65%);box-shadow:0 30px 100px #0009;position:relative}
+.frame:before{content:"";position:absolute;inset:0;opacity:.16;background-image:radial-gradient(#51cfff 1px,transparent 1px);background-size:23px 23px;mask-image:linear-gradient(90deg,#000,transparent 85%);pointer-events:none}
+header{height:76px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #214563;position:relative;z-index:3}
+.logo{font-size:13px;letter-spacing:.2em;font-weight:800}.logo i{color:var(--cyan);font-style:normal}
+.header-links{display:flex;gap:22px;font-size:12px;color:var(--muted)}.header-links a:hover{color:var(--cyan)}
+.stage{position:relative;min-height:590px;overflow:hidden}
+.slide{position:absolute;inset:0;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:70px 8% 105px;opacity:0;transform:translateX(60px);transition:transform .65s cubic-bezier(.2,.75,.25,1),opacity .55s;pointer-events:none}
+.slide.active{opacity:1;transform:translateX(0);pointer-events:auto}
+.kicker{color:var(--cyan);font-size:11px;letter-spacing:.24em;font-weight:800;text-transform:uppercase;margin-bottom:24px}
+h1{font-size:clamp(46px,7vw,82px);line-height:.96;letter-spacing:-.06em;margin:0;font-weight:850}
+h1 span,h2 span{color:var(--cyan)}h2{font-size:clamp(38px,5.4vw,66px);line-height:1;letter-spacing:-.05em;margin:0 0 22px}
+.role{font-size:clamp(16px,2vw,21px);color:#d8e7f8;margin:22px 0 0;line-height:1.5}.sub{color:var(--muted);font-size:15px;line-height:1.8;max-width:590px;margin-top:18px}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.link{border:1px solid #2b668b;background:#0d2a49;padding:13px 17px;border-radius:10px;font-size:13px;font-weight:700;transition:.2s}
+.link.primary{background:linear-gradient(100deg,#087eea,#12b8d8);border-color:transparent}.link:hover{transform:translateY(-3px);box-shadow:0 10px 25px #009dff33}
+.art{height:340px;border:1px solid #245477;border-radius:24px;background:linear-gradient(145deg,#10345b,#08172b);display:grid;place-items:center;position:relative;overflow:hidden}
+.art:before,.art:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #36caff44;border-radius:50%;box-shadow:0 0 50px #0c8bff20}
+.art:after{width:190px;height:190px}.symbol{font-size:112px;font-weight:300;color:#61ddff;text-shadow:0 0 35px #13aaff;z-index:1}
+.art-caption{position:absolute;bottom:25px;letter-spacing:.2em;font-size:10px;color:#9bc7e6;text-transform:uppercase}
+.tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:26px}.tag{border:1px solid #2a5979;color:#c8e9f9;background:#0b2944;padding:9px 13px;border-radius:99px;font-size:12px}
+.controls{position:absolute;bottom:30px;left:0;right:0;z-index:4;display:flex;justify-content:center;align-items:center;gap:20px}
+.arrow{height:42px;width:42px;border-radius:50%;border:1px solid #347ba3;color:white;background:#0c2946;font-size:22px;cursor:pointer}.arrow:hover{background:#087eea}
+.dots{display:flex;gap:8px}.dot{height:8px;width:8px;padding:0;border:0;border-radius:10px;background:#46647d;cursor:pointer}.dot.active{width:25px;background:var(--cyan)}
+.count{position:absolute;right:5%;bottom:43px;color:#809bb6;font-size:11px;letter-spacing:.15em}
+footer{border-top:1px solid #214563;padding:20px 5%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#849bb4;font-size:11px;position:relative;z-index:2}
+@media(max-width:760px){.page{padding:10px}.frame{border-radius:18px}header{height:64px;padding:0 18px}.header-links{gap:10px;font-size:10px}.stage{min-height:760px}.slide{grid-template-columns:1fr;gap:26px;padding:48px 25px 100px;align-content:center}.art{height:220px}.symbol{font-size:75px}.count{display:none}h1{font-size:52px}}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}}
+</style></head>
+<body><div class="page"><div class="frame">
+<header><div class="logo">OMOREGBE <i>OGHODO</i></div><nav class="header-links"><a href="https://github.com/Oghodo" target="_blank" rel="noopener">GITHUB ↗</a><a href="https://www.linkedin.com/in/omoregbe-oghodo-174a162a5/" target="_blank" rel="noopener">LINKEDIN ↗</a></nav></header>
+<main class="stage" aria-label="Sliding professional portfolio">
+<section class="slide active"><div><div class="kicker">01 / Professional portfolio</div><h1>OMOREGBE<br><span>OGHODO.</span></h1><p class="role">Anatomy Graduate <span style="color:#48d8f5">·</span> Software Developer</p><p class="sub">A multidisciplinary professional bringing together a foundation in anatomy and a passion for building with technology.</p><div class="links"><a class="link primary" href="mailto:omoregbeoghodo54@gmail.com">✉ Contact by email</a><a class="link" href="https://www.linkedin.com/in/omoregbe-oghodo-174a162a5/" target="_blank" rel="noopener">in LinkedIn ↗</a><a class="link" href="https://github.com/Oghodo" target="_blank" rel="noopener">⌘ GitHub ↗</a></div></div><div class="art"><div class="symbol">✳</div><div class="art-caption">Science meets technology</div></div></section>
+<section class="slide"><div><div class="kicker">02 / About</div><h2>Curiosity.<br><span>Discipline.</span><br>Creation.</h2><p class="role">Anatomy Graduate & Software Developer</p><p class="sub">My background in anatomy and my journey in software development reflect a commitment to learning, analytical thinking and solving problems through knowledge and technology.</p><div class="tags"><span class="tag">Anatomy</span><span class="tag">Software Development</span><span class="tag">Continuous Learning</span></div></div><div class="art"><div class="symbol">⌬</div><div class="art-caption">A multidisciplinary perspective</div></div></section>
+<section class="slide"><div><div class="kicker">03 / Software development</div><h2>Building for<br><span>what’s next.</span></h2><p class="role">Software Developer</p><p class="sub">Explore my GitHub profile to see my development work, projects and ongoing learning in software.</p><div class="links"><a class="link primary" href="https://github.com/Oghodo" target="_blank" rel="noopener">Explore my GitHub ↗</a></div></div><div class="art"><div class="symbol">&lt;/&gt;</div><div class="art-caption">Explore my code</div></div></section>
+<section class="slide"><div><div class="kicker">04 / Connect</div><h2>Let’s connect<br><span>and create.</span></h2><p class="role">Open to meaningful professional connections.</p><p class="sub">For professional enquiries, collaboration and opportunities, connect with me through LinkedIn or email.</p><div class="links"><a class="link primary" href="mailto:omoregbeoghodo54@gmail.com">✉ omoregbeoghodo54@gmail.com</a><a class="link" href="https://www.linkedin.com/in/omoregbe-oghodo-174a162a5/" target="_blank" rel="noopener">Visit LinkedIn ↗</a></div></div><div class="art"><div class="symbol">✦</div><div class="art-caption">Thank you for visiting</div></div></section>
+<div class="controls"><button class="arrow" id="prev" aria-label="Previous slide">‹</button><div class="dots" id="dots"></div><button class="arrow" id="next" aria-label="Next slide">›</button></div><div class="count" id="count">01 / 04</div>
+</main><footer><span>© 2026 Omoregbe Oghodo</span><span>Anatomy Graduate · Software Developer</span></footer>
+</div></div>
+<script>
+(()=>{const slides=[...document.querySelectorAll('.slide')],wrap=document.getElementById('dots'),count=document.getElementById('count');let n=0,t;
+slides.forEach((_,i)=>{let b=document.createElement('button');b.className='dot'+(!i?' active':'');b.setAttribute('aria-label','Show slide '+(i+1));b.onclick=()=>show(i);wrap.appendChild(b)});
+const dots=[...wrap.children];function show(i){n=(i+slides.length)%slides.length;slides.forEach((s,j)=>{s.classList.toggle('active',j===n);s.setAttribute('aria-hidden',j===n?'false':'true')});dots.forEach((d,j)=>d.classList.toggle('active',j===n));count.textContent=String(n+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');restart()}
+function restart(){clearInterval(t);t=setInterval(()=>show(n+1),6000)}
+document.getElementById('prev').onclick=()=>show(n-1);document.getElementById('next').onclick=()=>show(n+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(n-1);if(e.key==='ArrowRight')show(n+1)});
+const stage=document.querySelector('.stage');stage.onmouseenter=()=>clearInterval(t);stage.onmouseleave=restart();let x=0;stage.ontouchstart=e=>x=e.touches[0].clientX;stage.ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>45)show(n+(dx<0?1:-1))};show(0)})();
+</script></body></html>
